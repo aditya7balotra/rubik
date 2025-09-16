@@ -1,1 +1,0 @@
-https://www.kaggle.com/datasets/adhibalotra/rubiks-cube-via-inverse-method

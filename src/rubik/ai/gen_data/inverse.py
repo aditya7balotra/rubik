@@ -9,11 +9,11 @@ def gen_data(rows=1000, features_path="inverse_features.txt", sol_path="inverse_
         - Scrambles the cube with a random number of moves.
         - Records the scramble sequence (features).
         - Computes the inverse of the scramble sequence as the solution.
-        - Saves both the scramble and solution to respective files.
+        - Saves both the scramble sticker states and solution to respective files.
 
     Args:
         rows (int): Number of samples to generate.
-        features_path (str): Path to save scramble sequences.
+        features_path (str): Path to save features.
         sol_path (str): Path to save solution moves.
     """
     cube = Rubik()
@@ -24,16 +24,18 @@ def gen_data(rows=1000, features_path="inverse_features.txt", sol_path="inverse_
                 print(f"Progress: {int(_/rows * 100)} %", end="\r")
                 rand = random.randint(20, 100)  # Random scramble length
                 cube.scramble(n=rand)
-                feature = cube.moves_data  # Scramble sequence
+                # the sticker states after scrambling
+                features= ",".join(cube.cubies.flatten().tolist())
+                pre_moves = cube.moves_data  # Scramble sequence
                 
-                sol_moves = cube.move_inverse(feature)  # Inverse solution
+                sol_moves = cube.move_inverse(pre_moves)  # Inverse solution
 
-                # Save the scramble sequence (features)
-                features_file.write(feature + "\n")
+                # Save the stickers state (features)
+                features_file.write(features + "\n")
                 # Save the solution moves
                 sol_file.write(sol_moves + "\n")
 
                 cube.reset()  # Reset cube for next sample
 
 if __name__ == "__main__":
-    gen_data(rows=1000)
+    gen_data(rows=100000)

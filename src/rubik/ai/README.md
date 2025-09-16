@@ -6,9 +6,8 @@ Welcome to the AI module for the Rubik's Cube project! This directory is dedicat
 
 - **datasets/**  
   Pre-generated data for training and testing AI models.
-  - Examples:
-    - [`edge_corner`](datasets/edge_corner.txt) contains features and solutions for the edge-corner solving method.
-    - [`inverse`](datasets/inverse.txt) contains features and their corresponding inverse solutions.
+  - See here:
+    - [datasets.md](./datasets/datasets.md)
 
 - **gen_data/**  
   Scripts for generating new datasets.
