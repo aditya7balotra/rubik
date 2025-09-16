@@ -47,6 +47,8 @@ Check those out for specifics on how each part works and how you can get involve
 We welcome all contributions—code, designs, documentation, theory, or anything creative!  
 For general guidelines, see the [CONTRIBUTING.md](CONTRIBUTING.md) file, and check individual sub-packages for more specific instructions.
 
+**We don't want perfection but your brilliant ideas to flow in this repository.**
+
 ---
 
 Thanks for checking out the project.  
